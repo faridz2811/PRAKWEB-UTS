@@ -4,7 +4,7 @@ from flask import (Flask, render_template, request, redirect,
 from config import Config
 from models import db, Profile, Skill, Experience, Project, Education
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='templates')
 app.config.from_object(Config)
 db.init_app(app)
 
@@ -21,7 +21,7 @@ def login_required(f):
 
 @app.route('/')
 def index():
-    return render_template('public/index.html', 
+    return render_template('public/index.html',
                            profile=Profile.query.first(),
                            projects=Project.query.all())
 
@@ -302,4 +302,4 @@ with app.app_context():
     seed_if_empty()
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
